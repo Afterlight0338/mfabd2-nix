@@ -1,0 +1,9 @@
+# Copy to bd2.conf and edit. Sourced by game.sh.
+# Proton prefix of your BD2 Steam shortcut (steamapps/compatdata/<shortcut id>)
+BD2_PREFIX="$HOME/.steam/steam/steamapps/compatdata/CHANGE_ME"
+PROTON="$HOME/.steam/steam/steamapps/common/Proton 11.0"
+BD2_EXE='C:\Neowiz\Browndust2\BrownDust2_10000002\BrownDust II.exe'
+# Login args the launcher passes to the game. Start BD2 once from Steam, then:
+#   tr '\0' ' ' < /proc/$(pgrep -f 'BrownDust II.exe' | head -1)/cmdline
+# and put everything after the .exe path in the file below. It holds a login token: never commit it.
+BD2_ARGS_FILE="game-args"

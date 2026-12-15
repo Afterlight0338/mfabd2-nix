@@ -1,0 +1,8 @@
+app/
+venv/
+bd2.conf
+game-args
+labwc/sockets
+tl/todo.json
+tl/parts/
+__pycache__/

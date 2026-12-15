@@ -1,0 +1,10 @@
+mfabd2-nix is an unofficial companion to MFABD2 (https://github.com/sunyink/MFABD2).
+
+tl/*.json, announcement-en/ and overrides/ contain translations of, and changes to,
+text and pipeline data from MFABD2. Those parts remain under MFABD2's licenses
+(MIT for files from before MFABD2 1.1.0, Apache License 2.0 after), see the
+LICENSE, LICENSE-MIT and LICENSE-APACHE files in the MFABD2 release.
+Changes: Chinese display strings translated to English; pipeline step overrides
+in overrides/pipeline/LinuxFixes.json.
+
+The MFABD2 name is used only to describe what this project works with.
