@@ -28,7 +28,7 @@ The game itself must stay in **Simplified Chinese**: the bot finds buttons by re
 ## Setup
 
 ```sh
-git clone <this repo> mfabd2-nix && cd mfabd2-nix
+git clone https://github.com/Afterlight0338/mfabd2-nix && cd mfabd2-nix
 ./setup.sh                # downloads the official Linux build into app/, makes venv/, patches
 $EDITOR bd2.conf          # your BD2 Proton prefix (compatdata/<id>) and Proton path
 ```
