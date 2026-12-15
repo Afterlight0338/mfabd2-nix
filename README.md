@@ -68,6 +68,24 @@ Only display text changes. Task ids, saved config keys and OCR targets stay Chin
 After an upstream update, `nix-shell -p python3 --run 'python3 tl.py extract app'` writes the new
 untranslated strings to `tl/todo.json`.
 
+## What can't be done
+
+- **English game client.** The bot reads the game with OCR (971 steps, 987 unique Chinese targets) and
+  screenshot templates (~945 crops, many with Chinese text). Supporting an English client means recapturing
+  every screen from the English game, recropping templates, fixing text areas sized for Chinese and
+  re-testing every task, then redoing new targets after each upstream update. Out of scope here; the game
+  stays in Simplified Chinese.
+- **100% English bot output.** Task ids, saved config keys and OCR targets must stay Chinese, and a few
+  Python strings outside log calls (return values, variables built before logging) are not translated.
+- **Steam and the hidden desktop at the same time.** Two Proton sessions on one prefix break each other
+  (the second wineserver kills the first one's sync files). Close the Steam-launched game before `run.sh`.
+- **Expired login.** `game-args` carries the launcher's login token. When it expires the game shows the
+  login screen; grab fresh args from a Steam launch (see Setup).
+- **Non-Nix distros out of the box.** The scripts call `nix-shell`. Other distros work if you install the
+  same packages (labwc, wlr-randr, xwayland, umu-launcher, wlrctl, grim, .NET 10 runtime, python3) and
+  drop the `nix-shell` wrappers.
+- **Watching the game live.** The hidden desktop has no window; use `./shot.sh` for a screenshot.
+
 ## License
 
 Scripts: MIT (`LICENSE`). Translations and the English help pages are derived from MFABD2
