@@ -47,3 +47,22 @@ for f in glob.glob(os.path.join(ann, "*.md")):
 for f in glob.glob(os.path.join(here, "announcement-en", "*.md")):
     shutil.copy(f, ann)
 print("announcements: English")
+
+# MaaFramework Linux unit: on reconnect (every task start) connect() makes a new WlrInput but
+# reuses the old Wayland client, so wl_output.mode never reaches it: screen size stays 0x0,
+# every motion_absolute(x, y, 0, 0) is ignored and clicks land wherever the cursor was.
+# Fix: NOP the "client already exists" early return in create_wl_client (fresh client per connect).
+lib = os.path.join(app, "runtimes", "linux-x64", "native", "libMaaLinuxControlUnit.so")
+b = bytearray(open(lib, "rb").read())
+sig = bytes.fromhex("b0014883bfb0000000000f85")  # mov al,1; cmp qword [rdi+0xb0],0; jne
+i = b.find(sig)
+if i >= 0 and b.find(sig, i + 1) < 0:
+    b[i + 10:i + 16] = b"\x90" * 6
+    open(lib + ".tmp", "wb").write(b)
+    os.chmod(lib + ".tmp", os.stat(lib).st_mode)
+    os.replace(lib + ".tmp", lib)  # new inode: a running UI keeps the old mapping
+    print("MaaLinuxControlUnit: fresh Wayland client per connect")
+elif b.find(bytes.fromhex("b0014883bfb000000000") + b"\x90" * 6) >= 0:
+    print("MaaLinuxControlUnit: already patched")
+else:
+    print("WARNING: MaaLinuxControlUnit reconnect patch not applied (upstream changed), clicks may miss after a task start")
