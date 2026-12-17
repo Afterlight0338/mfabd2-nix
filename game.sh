@@ -9,5 +9,6 @@ pgrep -f "$(basename "$PROTON")/files/.*/wineserver" >/dev/null && { echo "a BD2
 read -r WL XD < labwc/sockets
 ARGS=$(tr -d '\0' < "$BD2_ARGS_FILE")
 export WAYLAND_DISPLAY=$WL DISPLAY=$XD GAMEID=umu-0 WINEPREFIX="$BD2_PREFIX/pfx" STEAM_COMPAT_DATA_PATH="$BD2_PREFIX" \
-       PROTONPATH="$PROTON" PROTON_ENABLE_WAYLAND=0
+       PROTONPATH="$PROTON" PROTON_ENABLE_WAYLAND=0 \
+       WINEDLLOVERRIDES="winepulse.drv=d;winealsa.drv=d"  # no sound: hidden desktop, and BD2 froze after FMOD init with audio on
 exec nix-shell -p umu-launcher --run "umu-run '$BD2_EXE' '$ARGS'" 2> >(grep -v "evaluation warning" >&2)
