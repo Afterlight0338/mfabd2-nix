@@ -16,6 +16,7 @@ official MFABD2 GitHub release, and the in-app updater keeps using the official 
 | Starting it | set up Proton, game, bot, controller yourself | `./run.sh` does desktop + game + bot |
 | Language | Chinese UI, Chinese log | English labels, help pages, log panel and agent messages |
 | Pipeline | as released | Linux fixes bundle (`overrides/`): Enhance no longer clicks a greyed button forever, equipped gear in the selection turns auto-dismantle off instead of stalling |
+| Input | MaaFramework v5.14.3 Linux unit: after the first task start every click goes to the old cursor position | patched by `patch.py` so each reconnect knows the screen size again (see CHANGELOG) |
 | Updates | in-app | in-app as usual, `run.sh` re-applies everything when it sees fresh upstream files |
 
 The game itself must stay in **Simplified Chinese**: the bot finds buttons by reading the game's text.
@@ -79,6 +80,9 @@ untranslated strings to `tl/todo.json`.
   Python strings outside log calls (return values, variables built before logging) are not translated.
 - **Steam and the hidden desktop at the same time.** Two Proton sessions on one prefix break each other
   (the second wineserver kills the first one's sync files). Close the Steam-launched game before `run.sh`.
+- **Game updates from here.** `game.sh` starts the game exe directly and skips Neowiz's launcher, so a new
+  client version stops at an update popup. Start BD2 once from the Steam shortcut, let the launcher patch it
+  (its window can stay white for a while), then refresh `game-args` from that launch.
 - **Expired login.** `game-args` carries the launcher's login token. When it expires the game shows the
   login screen; grab fresh args from a Steam launch (see Setup).
 - **Non-Nix distros out of the box.** The scripts call `nix-shell`. Other distros work if you install the

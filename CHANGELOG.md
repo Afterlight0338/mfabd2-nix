@@ -1,0 +1,30 @@
+# Changelog
+
+## 2026-12-18
+
+### Fixed
+- **Bot clicks landing in the wrong place after a task start.** MaaFramework v5.14.3 (bundled with
+  MFABD2) reconnects its Linux controller on every task start: it builds a new input unit but keeps the
+  old Wayland connection, so the new unit never hears the output size. Every absolute pointer move then
+  says the screen is 0x0, labwc ignores it, and the click lands wherever the cursor last was (works by
+  luck, fails on everything else, e.g. the bag icon tapped 70 times). `patch.py` now NOPs the "client
+  already exists" check in `libMaaLinuxControlUnit.so` so each connect opens a fresh client. Verified
+  with `WAYLAND_DEBUG`: unpatched sends `motion_absolute(x, y, 0, 0)` from the second connect on,
+  patched sends `1280, 720` every time. Pattern-matched, prints a warning if a future core changes it.
+- **Game froze on the splash screen** right after FMOD init (main thread idle, before the title).
+  `game.sh` now starts BD2 with Wine's audio drivers off; the hidden desktop needs no sound.
+- **Tasks started before the game finished loading** (~100 s under Proton) clicked an empty desktop and
+  gave up. `run.sh` now waits until the game reaches its title screen before opening the bot.
+- `game-args.bak` is gitignored (it holds a login token).
+
+### Notes
+- Game updates need the Neowiz launcher, see README "What can't be done".
+- In-game settings the bot expects (it checks and fixes these itself once clicks work): tap-ground
+  movement, battlefield blur off, FHD, start on main screen, 60 FPS, skill cutscenes off, silhouette on,
+  sound off, yellow dots off, new-outfit popup off.
+
+## 2026-12-16
+- Stand-in DBus AppMenu registrar while the UI runs (stops `ServiceUnknown` popups).
+
+## 2026-12-15
+- First release: MFABD2 on NixOS in a hidden labwc desktop, `labwc` controller, full English patch.
