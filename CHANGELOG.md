@@ -3,6 +3,11 @@
 ## 2026-12-18
 
 ### Fixed
+- **Bot couldn't recognise a button it had just pressed.** BD2 draws its own cursor arrow at the
+  pointer, and every click leaves the pointer on the button it pressed, so the next screenshot has the
+  arrow over it (area map right arrow: template 0.64 with the cursor on it, 0.88 without, threshold 0.7;
+  map gathering looped on "teleport circle not activated"). New `park.sh` (started by `run.sh`) moves
+  the pointer to the bottom-right corner 0.12 s after every action, where the arrow is off-screen.
 - **Bot clicks landing in the wrong place after a task start.** MaaFramework v5.14.3 (bundled with
   MFABD2) reconnects its Linux controller on every task start: it builds a new input unit but keeps the
   old Wayland connection, so the new unit never hears the output size. Every absolute pointer move then

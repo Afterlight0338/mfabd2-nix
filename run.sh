@@ -16,4 +16,6 @@ if ! ps -eo comm | grep -q '^BrownDust II'; then
   for _ in $(seq 1 300); do [ "$PLOG" -nt "$RUN/bd2-launch.stamp" ] && grep -q 'IntroUI::OnEnable' "$PLOG" && break; sleep 1; done
 fi
 nix-shell -p python3 --run 'python3 -I config.py' 2>/dev/null
-exec ./ui.sh
+setsid ./park.sh & PARK=$!   # keeps the game's own cursor off the buttons the bot just pressed
+./ui.sh
+kill -- -"$PARK" 2>/dev/null
