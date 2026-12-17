@@ -14,7 +14,7 @@ official MFABD2 GitHub release, and the in-app updater keeps using the official 
 | Where the game runs | your real desktop, bot takes the mouse | headless labwc desktop, your screen and mouse stay free |
 | Controller | none that reaches a Proton game | `labwc` (WlRoots), added to the PC resource and every PC task |
 | Starting it | set up Proton, game, bot, controller yourself | `./run.sh` does desktop + game + bot |
-| Language | Chinese UI, Chinese log | English labels, help pages, log panel and agent messages |
+| Language | Chinese UI, Chinese log | English labels, help pages, log panel, agent messages and inventory reports |
 | Pipeline | as released | Linux fixes bundle (`overrides/`): Enhance no longer clicks a greyed button forever, equipped gear in the selection turns auto-dismantle off instead of stalling |
 | Input | MaaFramework v5.14.3 Linux unit: after the first task start every click goes to the old cursor position | patched by `patch.py` so each reconnect knows the screen size again (see CHANGELOG) |
 | Updates | in-app | in-app as usual, `run.sh` re-applies everything when it sees fresh upstream files |

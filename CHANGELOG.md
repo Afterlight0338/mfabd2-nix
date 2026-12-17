@@ -2,6 +2,14 @@
 
 ## 2026-12-18
 
+### Added
+- **English inventory report.** The ledger's HTML reports (daily report, overview, `库存报表.html` entry
+  page) are translated as they're written: `tl/report_en.py` hooks the report writer and applies
+  `tl/report.json` (report wording, ~520 phrases) and `tl/items.json` (all 456 bag items, story/character
+  cards). The report code keeps its Chinese keys, so nothing in the bookkeeping changes. Item names are
+  my own translations, not the official English client's. `patch.py` reapplies it and warns if upstream
+  changes the writer.
+
 ### Fixed
 - **Bot couldn't recognise a button it had just pressed.** BD2 draws its own cursor arrow at the
   pointer, and every click leaves the pointer on the button it pressed, so the next screenshot has the

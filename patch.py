@@ -66,3 +66,21 @@ elif b.find(bytes.fromhex("b0014883bfb000000000") + b"\x90" * 6) >= 0:
     print("MaaLinuxControlUnit: already patched")
 else:
     print("WARNING: MaaLinuxControlUnit reconnect patch not applied (upstream changed), clicks may miss after a task start")
+
+# English inventory report: every report file goes through _write(); translate the finished HTML there
+utils = os.path.join(app, "agent", "utils")
+shutil.copy(os.path.join(here, "tl", "report_en.py"), utils)
+shutil.copy(os.path.join(here, "tl", "report.json"), os.path.join(utils, "report_en.json"))
+if os.path.exists(os.path.join(here, "tl", "items.json")):
+    shutil.copy(os.path.join(here, "tl", "items.json"), os.path.join(utils, "items_en.json"))
+out = os.path.join(utils, "inventory_report_output.py")
+s = open(out, encoding="utf-8").read()
+hook = '        temporary.write_text(text, encoding="utf-8")'
+if "report_en" not in s and hook in s:
+    s = s.replace(hook, '        from .report_en import en\n        temporary.write_text(en(text), encoding="utf-8")')
+    open(out, "w", encoding="utf-8").write(s)
+    print("inventory report: English")
+elif "report_en" in s:
+    print("inventory report: already English")
+else:
+    print("WARNING: inventory report hook not found (upstream changed), report stays Chinese")
