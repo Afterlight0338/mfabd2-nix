@@ -6,9 +6,13 @@
 - **English inventory report.** The ledger's HTML reports (daily report, overview, `库存报表.html` entry
   page) are translated as they're written: `tl/report_en.py` hooks the report writer and applies
   `tl/report.json` (report wording, ~520 phrases) and `tl/items.json` (all 456 bag items, story/character
-  cards). The report code keeps its Chinese keys, so nothing in the bookkeeping changes. Item names are
-  my own translations, not the official English client's. `patch.py` reapplies it and warns if upstream
-  changes the writer.
+  cards). The report code keeps its Chinese keys, so nothing in the bookkeeping changes. `patch.py`
+  reapplies it and warns if upstream changes the writer.
+
+### Changed
+- **Official English item names.** `tl/items.json` now uses the names from the game's own text tables
+  (482 of 493 entries, e.g. 魔珍珠 = Margarite, not "Magic Pearl"). The 11 left are bag tab labels and
+  event boxes the tables don't spell the same way; those keep the old wording.
 
 ### Fixed
 - **Bot couldn't recognise a button it had just pressed.** BD2 draws its own cursor arrow at the
