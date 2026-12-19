@@ -212,5 +212,10 @@
             "SellFish_End"
         ],
         "focus": "Only locked fish left, nothing to sell"
+    },
+    "Fishing_Start": {
+        "next": [
+            "Custom_Fishing_Task"
+        ]
     }
 }
