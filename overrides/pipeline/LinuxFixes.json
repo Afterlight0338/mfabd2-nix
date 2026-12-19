@@ -142,7 +142,8 @@
             24,
             30,
             32
-        ]
+        ],
+        "threshold": 0.5
     },
     "SellFish_Shop": {
         "roi": [
