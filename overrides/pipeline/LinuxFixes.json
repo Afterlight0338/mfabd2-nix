@@ -3,20 +3,126 @@
         "max_hit": 10
     },
     "Equip_EquipUp_AndDec": {
-        "next": ["Anc_SliderSwitch_Gry_TurnOn_Clr", "Linux_EquipUp_Greyed", "Equip_EquipUp_Action", "Equip_EquipUpSelect_Err"]
+        "next": [
+            "Anc_SliderSwitch_Gry_TurnOn_Clr",
+            "Linux_EquipUp_Greyed",
+            "Equip_EquipUp_Action",
+            "Equip_EquipUpSelect_Err"
+        ]
     },
     "Linux_EquipUp_Greyed": {
         "doc": "Enhance button greyed (84,84,82) = selection holds equipped gear ('cannot dismantle equipped gear'). Turn auto-dismantle off so the enhance still runs.",
         "recognition": "ColorMatch",
-        "roi": [680, 548, 60, 16],
-        "lower": [70, 70, 70],
-        "upper": [100, 100, 100],
+        "roi": [
+            680,
+            548,
+            60,
+            16
+        ],
+        "lower": [
+            70,
+            70,
+            70
+        ],
+        "upper": [
+            100,
+            100,
+            100
+        ],
         "count": 500,
         "max_hit": 2,
         "action": "Click",
-        "target": [847, 460, 40, 21],
+        "target": [
+            847,
+            460,
+            40,
+            21
+        ],
         "post_delay": 1000,
-        "next": ["Equip_EquipUp_Action"],
+        "next": [
+            "Equip_EquipUp_Action"
+        ],
         "focus": "Linux: Enhance greyed (equipped gear selected), auto-dismantle off"
+    },
+    "Fishing_PackIn": {
+        "roi": [
+            18,
+            556,
+            1227,
+            124
+        ]
+    },
+    "Fishing_EnterFishingSpot_Lake": {
+        "target": [
+            508,
+            520,
+            28,
+            36
+        ]
+    },
+    "Fishing_SetSail": {
+        "roi": [
+            960,
+            650,
+            280,
+            60
+        ]
+    },
+    "Rec_Fishing_UI_Ocr": {
+        "roi": [
+            140,
+            85,
+            110,
+            32
+        ]
+    },
+    "Rec_FishMinigame_Cursor_Clr": {
+        "roi": [
+            500,
+            620,
+            331,
+            18
+        ]
+    },
+    "Rec_FishMinigame_BlueZone_Clr": {
+        "roi": [
+            500,
+            620,
+            331,
+            18
+        ]
+    },
+    "Rec_FishMinigame_YellowZone_Clr": {
+        "roi": [
+            500,
+            620,
+            331,
+            18
+        ]
+    },
+    "Fishing_Minigame_Data": {
+        "attach": {
+            "cursor_speed": 3.63,
+            "blue_shrink": 0.83,
+            "cursor_half_cycle": 88,
+            "ref_fps": 60.0,
+            "minigame_seconds": 17
+        }
+    },
+    "Fishing_EnterFishingSpot_Shallow": {
+        "target": [
+            478,
+            376,
+            26,
+            28
+        ]
+    },
+    "Fishing_EnterFishingSpot_Frost": {
+        "target": [
+            358,
+            188,
+            26,
+            28
+        ]
     }
 }

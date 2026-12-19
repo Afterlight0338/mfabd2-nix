@@ -23,6 +23,9 @@ for t in d["task"]:
     c = t.get("controller")
     if c and "PC客户端" in c and "labwc" not in c:
         c.append("labwc")
+    # upstream marks fishing mobile-only; PC-scale templates/ROIs live in overrides/
+    if t.get("entry") == "Fishing_Entry" and c and "labwc" not in c:
+        c.append("labwc")
 json.dump(d, open(os.path.join(app, "interface.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=4)
 print("labwc controller added, PC resource first")
 
