@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-19
+
+### Added
+- **Fishing on the labwc controller.** Upstream marks "[Semi-auto] Auto fishing" mobile-only; `patch.py`
+  now enables it for labwc. The PC client draws the fishing HUD at about 0.85x of mobile, so
+  `overrides/` carries PC-sized templates (quick card, hook, shop icon, back) and PC positions for the
+  three spots, the sell flow and the minigame bar (500..831, y 620). Cursor speed 3.63 px/frame
+  (mobile 4.2 made clicks land early). Tested at Misty Lake and Frost Strait.
+- Sells every 20 fish (the bag holds 30; a full bag silently blocks casting), sell entry `max_hit`
+  9999 and `Fishing_Start` straight to the fishing action, as upstream does for PlayCover. When only
+  locked fish are left, select-all never turns on: the flow now cancels after 3 tries instead of looping.
+
+### Fixed
+- `fishing_agent.py` read roi/target from the top of `get_node_data`, but MaaFramework v5 nests them under
+  `recognition.param` / `action.param`, so it always used the mobile progress-bar ends. Patched by `patch.py`.
+
 ## 2026-12-18
 
 ### Added
