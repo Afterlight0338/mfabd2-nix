@@ -35,6 +35,17 @@ shutil.rmtree(dst, ignore_errors=True)
 shutil.copytree(os.path.join(here, "overrides"), dst)
 print("overrides: resource/linux")
 
+# fishing agent reads roi/target at the top of get_node_data, but MaaFramework v5 nests them
+# under recognition.param / action.param, so it always fell back to the mobile bar ends
+fa = os.path.join(app, "agent", "fishing_agent.py")
+s = open(fa, encoding="utf-8").read()
+old = "val = (data or {}).get(field)\n"
+new = ("val = (data or {}).get(field) or ((data or {}).get(\"recognition\") or {}).get(\"param\", {}).get(field)"
+       " or ((data or {}).get(\"action\") or {}).get(\"param\", {}).get(field)\n")
+if old in s:
+    open(fa, "w", encoding="utf-8").write(s.replace(old, new))
+    print("fishing_agent: v5 node data fix")
+
 # English patch
 subprocess.run([sys.executable, "-I", os.path.join(here, "tl.py"), "apply", app], check=True)
 

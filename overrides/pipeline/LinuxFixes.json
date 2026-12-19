@@ -66,6 +66,11 @@
             650,
             280,
             60
+        ],
+        "expected": [
+            "启航",
+            "出航",
+            "移动"
         ]
     },
     "Rec_Fishing_UI_Ocr": {
@@ -124,5 +129,86 @@
             26,
             28
         ]
+    },
+    "SellFish_Start": {
+        "roi": [
+            880,
+            5,
+            80,
+            70
+        ],
+        "target": [
+            902,
+            24,
+            30,
+            32
+        ]
+    },
+    "SellFish_Shop": {
+        "roi": [
+            150,
+            10,
+            160,
+            60
+        ]
+    },
+    "SellFish_SwichAll": {
+        "target": [
+            1052,
+            662,
+            30,
+            18
+        ],
+        "max_hit": 3,
+        "next": [
+            "SellFish_ActionButt",
+            "SellFish_SwichAll",
+            "Linux_SellFish_NothingSellable"
+        ]
+    },
+    "SellFish_ActionButt": {
+        "roi": [
+            1068,
+            664,
+            12,
+            11
+        ],
+        "target": [
+            1160,
+            653,
+            34,
+            34
+        ]
+    },
+    "SellFish_End": {
+        "roi": [
+            85,
+            5,
+            70,
+            60
+        ]
+    },
+    "Fishing_Minigame_Strategy": {
+        "attach": {
+            "sell_interval": 20,
+            "wait_cap": 5.0,
+            "blue_min_width": 5,
+            "bar_wait_cap": 4.0,
+            "end_invalid_frames": 3
+        }
+    },
+    "Linux_SellFish_NothingSellable": {
+        "action": "Click",
+        "target": [
+            1106,
+            653,
+            34,
+            34
+        ],
+        "post_delay": 1500,
+        "next": [
+            "SellFish_End"
+        ],
+        "focus": "Only locked fish left, nothing to sell"
     }
 }
